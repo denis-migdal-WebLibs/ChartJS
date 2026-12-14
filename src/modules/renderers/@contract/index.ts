@@ -13,13 +13,13 @@ export interface RenderersDetails {
         ChartComponentUpdater: ObjectUpdaterFactory<T, CO>,
     ): void;
 
-    defineRenderer<
-                    T   extends Record<string, any>,
-                    CCC extends object
-                >(
-                    Model                : Klass<Properties<T>>,
-                    ChartComponentConfig : Factory<CCC>,
-                    ChartComponentUpdater: ObjectUpdaterFactory<T, CCC>,
-                    lifeCycle            : LifeCycle<CCC>,
-                ): void;
+defineRenderer<
+                T   extends Record<string, any>,
+                CCC extends object
+            >(
+                Model                : Klass<Properties<T>>,
+                ChartComponentConfig : Factory<CCC>,
+                ChartComponentUpdater: ObjectUpdaterFactory<T, CCC>,
+                lifeCycle            : LifeCycle<CCC>,
+            ): void;
 }

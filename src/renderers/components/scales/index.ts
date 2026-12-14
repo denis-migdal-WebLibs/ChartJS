@@ -1,0 +1,2 @@
+import "./LinearScale";
+import "./CategoryScale";

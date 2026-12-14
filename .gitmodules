@@ -1,9 +1,6 @@
 [submodule "build/WebpackFramework"]
 	path = build/WebpackFramework
 	url = git@github.com:denis-migdal/Webpack-Framework.git
-[submodule "libs/misc"]
-	path = libs/misc
-	url = git@github.com:denis-migdal/MiscWebLib.git
 [submodule "libs/MWL@2026"]
 	path = libs/MWL@2026
 	url = git@github.com:denis-migdal/MiscWebLib.git

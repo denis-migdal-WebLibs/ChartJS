@@ -2,17 +2,17 @@ import { ChartType } from "chart.js";
 import { Properties } from "MWL@2026/modules/Reactive/Collections/Properties";
 import { Value, Computed } from "MWL@2026/modules/Reactive/Property";
 import { CurveParser, RawDataPoints } from "./@core/CurveParser";
+import { TooltipLabel } from "../plugins/Tooltips";
+import { Datalabel } from "../plugins/Datalabels";
 
-//TODO: more complex parser...
 const Dataset = Properties({
     type      : Value<ChartType>("scatter"),
     data      : Value<RawDataPoints>([]),
     parsedData: Computed(["data"], CurveParser),
     color     : Value("black"),
-/*
+
     tooltip  : Value<TooltipLabel>(null),
-    datalabel: Value<Datalabel>(null),
-*/
+    datalabel: Value<Datalabel   >(null)
 });
 
 type Dataset = InstanceType<typeof Dataset>;

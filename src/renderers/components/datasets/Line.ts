@@ -4,11 +4,12 @@ import { ObjectTemplate, ObjectUpdater } from "Chart@2026/modules/object";
 import { ChartDataset } from "chart.js";
 import { DatasetEffects, DatasetTemplateObject } from "./Dataset";
 import { PropertiesShape } from "MWL@2026/modules/Reactive/Property/@contract/@types/WithProperties";
+import { DatasetExtraProps } from "Chart@2026/modules/renderers/@contract/@types";
 
-export type LineDataset = ChartDataset<"scatter">;
+export type LineDataset = ChartDataset<"scatter"> & DatasetExtraProps;
 export type LineData    = PropertiesShape<Line>;
 
-export const LineTemplateObject = {
+export const LineTemplateObject: LineDataset = {
         ...DatasetTemplateObject,
         showLine   : true,
         borderWidth: 2,
