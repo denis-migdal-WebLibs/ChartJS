@@ -1,10 +1,9 @@
 import { ChartType } from "chart.js";
 import { Properties } from "MWL@2026/modules/Reactive/Collections/Properties";
-import { Value, Computed, Affixed } from "MWL@2026/modules/Reactive/Property";
+import { Value, Computed, Meta } from "MWL@2026/modules/Reactive/Property";
 import { CurveParser, RawDataPoints } from "./@core/CurveParser";
 import { TooltipLabel } from "../plugins/Tooltips";
 import { Datalabel } from "../plugins/Datalabels";
-import { PropertyRegistry } from "Chart@2026/modules/PropertyRegistry";
 
 const Dataset = Properties({
     type      : Value<ChartType>("scatter"),
@@ -15,8 +14,21 @@ const Dataset = Properties({
     tooltip  : Value<TooltipLabel>(null),
     datalabel: Value<Datalabel   >(null),
 
-    meta     : Affixed(PropertyRegistry)
+    meta     : Meta()
 });
 
 type Dataset = InstanceType<typeof Dataset>;
 export {Dataset};
+
+// =============
+
+declare module "MWL@2026/modules/PropertyRegistry/@contract/def" {
+    interface PropertyTypes {
+        "RawDataPoints": RawDataPoints
+    }
+}
+
+import {PropertyRegistryDefaults} from "MWL@2026/modules/PropertyRegistry";
+import { NULL_ARRAY } from "MWL@2026/modules/@types";
+
+PropertyRegistryDefaults["RawDataPoints"] = NULL_ARRAY;

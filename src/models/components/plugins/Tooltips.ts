@@ -37,7 +37,7 @@ export {ChartTooltips};
 // plugin...
 
 import {registerSingletonComponent, WithComponent } from "../@core";
-import { PropertyRegistry } from "Chart@2026/modules/PropertyRegistry";
+import { PropertyRegistry } from "MWL@2026/modules/PropertyRegistry";
 
 registerSingletonComponent("Tooltips", ChartTooltips);
 

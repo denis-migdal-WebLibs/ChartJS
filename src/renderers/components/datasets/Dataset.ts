@@ -1,7 +1,7 @@
 import { Dataset, ParsedDataPoints } from "Chart@2026/models/components";
 import { Datalabel } from "Chart@2026/models/components/plugins/Datalabels";
 import { TooltipLabel } from "Chart@2026/models/components/plugins/Tooltips";
-import { PropertyRegistry } from "Chart@2026/modules/PropertyRegistry";
+import { PropertyRegistry } from "MWL@2026/modules/PropertyRegistry";
 import { ObjectTemplate, ObjectUpdater } from "Chart@2026/modules/object/";
 import { defineDatasetRenderer } from "Chart@2026/modules/renderers";
 import { DatasetObject } from "Chart@2026/modules/renderers/@contract/@types";
