@@ -21,12 +21,11 @@ export default function(chart: Chart) {
     chart.addLine({
         data : [{x: 0, y:1}, {x: 0.5, y: 1}, {x: 1, y:0}],
         color: "red",
+        meta : registry({}).setText("test", "ok!"),
         tooltip: (arg) => {
-            return arg.meta.getProperty("Color:test").get();
+            return arg.meta.getText("test");
+            //return arg.meta.getProperty("Text:test").get();
         },
-        meta   : registry({
-            "Color:test": "ok?"
-        })
     });
 
     chart.addPoints({

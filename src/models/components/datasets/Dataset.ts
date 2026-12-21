@@ -11,10 +11,9 @@ const Dataset = Properties({
     parsedData: Computed(["data"], CurveParser),
     color     : Value("black"),
 
+    meta     : Meta(),
     tooltip  : Value<TooltipLabel>(null),
     datalabel: Value<Datalabel   >(null),
-
-    meta     : Meta()
 });
 
 type Dataset = InstanceType<typeof Dataset>;
