@@ -7,10 +7,10 @@ Note:
 
 ## Roadmap
 
-- restore zoom
+- templates for charts components/dataset ???
+- meta : PropertyRegistry => make Reactive.
 
-- meta : utiliser le ConfigProvider (ensure type).
-- group
+- restore zoom
 
 ### Non-prioritaire
 
