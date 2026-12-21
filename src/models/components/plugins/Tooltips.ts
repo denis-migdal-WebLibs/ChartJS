@@ -17,6 +17,7 @@ export type TooltipTitle = null|string|TooltipTitleCallback;
 //////
 // Tooltip Label
 /////
+
 //TODO: populate
 type TooltipLabelContext = {
     readonly test: string;
@@ -32,3 +33,13 @@ const ChartTooltips = Properties({
 
 type ChartTooltips = InstanceType<typeof ChartTooltips>;
 export {ChartTooltips};
+
+// plugin...
+
+import {registerSingletonComponent, WithComponent } from "../@core";
+
+registerSingletonComponent("Tooltips", ChartTooltips);
+
+declare module "../../Chart" {
+    interface Chart extends WithComponent<"Tooltips", typeof ChartTooltips> {}
+}

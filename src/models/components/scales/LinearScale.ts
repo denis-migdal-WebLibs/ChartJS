@@ -10,3 +10,13 @@ const LinearScale = Properties({
 
 type LinearScale = InstanceType<typeof LinearScale>;
 export {LinearScale};
+
+// plugin...
+
+import {registerComponent, WithComponent } from "../@core";
+
+registerComponent("LinearScale", LinearScale);
+
+declare module "../../Chart" {
+    interface Chart extends WithComponent<"LinearScale", typeof LinearScale> {}
+}

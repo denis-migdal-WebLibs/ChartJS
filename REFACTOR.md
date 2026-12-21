@@ -7,12 +7,23 @@ Note:
 
 ## Roadmap
 
-- decl merge (add + move)
-- restore axis/curves/plugins
+- restore zoom
 
-## Non-prioritaire
-
-- datalabels : au clic changer de config.
 - meta : utiliser le ConfigProvider (ensure type).
-- zoom/pan
+- group
+
+### Non-prioritaire
+
+Restore old components/behaviors:
+- components:
+    - Histogram
+    - Timelapse.
+    - zoom/pan
+        - limit+ cursor style (grab ?)
+- Behaviors
+    - datalabels : hover + click + style
+    - bars : reversed option ?
+- Tests from ChartHTML (playground)
+- Documentation
 - <chart-xxx> interprété par ChartWidget.
+- archive ChartHTML.

@@ -9,27 +9,17 @@ export {ChartDatalabels};
 export type DatalabelContext = {
     readonly test: string;
 };
+
 export type DatalabelCallback = (ctx: DatalabelContext) => string|null;
 
 export type Datalabel = null|string|DatalabelCallback;
 
-/*
-// =================== PLUGIN =========================
-declare module "../Chart/Controller" {
-    interface ChartController {
-        setDatalabels(): ChartController;
-    }
+// plugin...
+
+import {registerSingletonComponent, WithComponent } from "../@core";
+
+registerSingletonComponent("Datalabels", ChartDatalabels);
+
+declare module "../../Chart" {
+    interface Chart extends WithComponent<"Datalabels", typeof ChartDatalabels> {}
 }
-
-ChartController.prototype.setDatalabels = function() {
-
-    const zoom = this.find<InstanceType<typeof Datalabels>>("datalabels");
-
-    if( zoom === null) {
-        this.register("datalabels", new Datalabels() );
-    } else {
-        
-    }
-    return this;
-}
-*/

@@ -9,3 +9,13 @@ const CategoryScale = Properties({
 
 type CategoryScale = InstanceType<typeof CategoryScale>;
 export {CategoryScale};
+
+// plugin...
+
+import {registerComponent, WithComponent } from "../@core";
+
+registerComponent("CategoryScale", CategoryScale);
+
+declare module "../../Chart" {
+    interface Chart extends WithComponent<"CategoryScale", typeof CategoryScale> {}
+}
