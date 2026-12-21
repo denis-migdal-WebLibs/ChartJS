@@ -1,9 +1,10 @@
 import { ChartType } from "chart.js";
 import { Properties } from "MWL@2026/modules/Reactive/Collections/Properties";
-import { Value, Computed } from "MWL@2026/modules/Reactive/Property";
+import { Value, Computed, Affixed } from "MWL@2026/modules/Reactive/Property";
 import { CurveParser, RawDataPoints } from "./@core/CurveParser";
 import { TooltipLabel } from "../plugins/Tooltips";
 import { Datalabel } from "../plugins/Datalabels";
+import { PropertyRegistry } from "Chart@2026/modules/PropertyRegistry";
 
 const Dataset = Properties({
     type      : Value<ChartType>("scatter"),
@@ -12,7 +13,9 @@ const Dataset = Properties({
     color     : Value("black"),
 
     tooltip  : Value<TooltipLabel>(null),
-    datalabel: Value<Datalabel   >(null)
+    datalabel: Value<Datalabel   >(null),
+
+    meta     : Affixed(PropertyRegistry)
 });
 
 type Dataset = InstanceType<typeof Dataset>;

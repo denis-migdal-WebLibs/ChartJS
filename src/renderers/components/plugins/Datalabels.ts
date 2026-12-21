@@ -2,6 +2,7 @@ import { Chart } from "chart.js";
 import { ChartDatalabels, Datalabel, DatalabelCallback, DatalabelContext } from "Chart@2026/models/components/plugins/Datalabels";
 import { ObjectTemplate, ObjectUpdater, sharedObject } from "Chart@2026/modules/object";
 import { defineRenderer } from "Chart@2026/modules/renderers";
+import { DatasetObject } from "Chart@2026/modules/renderers/@contract/@types";
 
 import ChartDataLabels, { Context } from 'chartjs-plugin-datalabels';
 import { NO_VALUE } from "MWL@2026/modules/@types";
@@ -12,8 +13,8 @@ class DatalabelsContextAdapter implements DatalabelContext {
     protected value  !: {x: number, y: number};
     protected context!: Context
 
-    get test() {
-        return "test";
+    get meta() {
+        return (this.context.dataset as DatasetObject).meta;
     }
 
     private static instance = new DatalabelsContextAdapter();

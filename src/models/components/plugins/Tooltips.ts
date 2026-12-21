@@ -9,7 +9,7 @@ export type Direction = "x" | "xy" | "y";
 
 //TODO: populate
 export type TooltipTitleContext = {
-    readonly test: string;
+   //readonly meta: PropertyRegistry;
 };
 export type TooltipTitleCallback = (items: TooltipTitleContext) => string|null;
 export type TooltipTitle = null|string|TooltipTitleCallback;
@@ -19,8 +19,8 @@ export type TooltipTitle = null|string|TooltipTitleCallback;
 /////
 
 //TODO: populate
-type TooltipLabelContext = {
-    readonly test: string;
+export type TooltipLabelContext = {
+    readonly meta: PropertyRegistry;
 };
 
 type TooltipLabelCallback = (item: TooltipLabelContext) => string|null;
@@ -37,6 +37,7 @@ export {ChartTooltips};
 // plugin...
 
 import {registerSingletonComponent, WithComponent } from "../@core";
+import { PropertyRegistry } from "Chart@2026/modules/PropertyRegistry";
 
 registerSingletonComponent("Tooltips", ChartTooltips);
 

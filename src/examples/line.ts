@@ -11,25 +11,25 @@ export default function(chart: Chart) {
     chart.addDatalabels();
     chart.addTooltips({
         direction: "x",
-        title: (arg) => {
-            return arg.test;
-        }
     });
 
 
     chart.addHLine({data: 0.75});
     chart.addVLine({data: 0.75});
 
-    chart.addLine({
+    const xline = chart.createLine({
         data : [{x: 0, y:1}, {x: 0.5, y: 1}, {x: 1, y:0}],
         color: "red",
-        tooltip: (arg) => arg.test,
-        //datalabel: "ok",
+        tooltip: (arg) => {
+            return arg.meta.getProperty("Color:test").get();
+        }
     });
+    xline.meta.getProperty("Color:test").set("ok");
+
     chart.addPoints({
         data : [{x: 0, y:1}, {x: 0.5, y: 1}, {x: 1, y:0}],
         color: "green",
-        tooltip: (arg) => arg.test,
+        //tooltip: (arg) => arg.test,
         //datalabel: "ok",
     });
 

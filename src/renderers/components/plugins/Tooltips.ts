@@ -1,7 +1,8 @@
 import { Chart, ChartOptions, ChartTypeRegistry, CoreInteractionOptions, InteractionMode, Tooltip, TooltipItem } from 'chart.js';
-import { ChartTooltips, Direction, TooltipLabel, TooltipTitle, TooltipTitleCallback, TooltipTitleContext } from 'Chart@2026/models/components/plugins/Tooltips';
+import { ChartTooltips, Direction, TooltipLabel, TooltipLabelContext, TooltipTitle, TooltipTitleCallback, TooltipTitleContext } from 'Chart@2026/models/components/plugins/Tooltips';
 import { ObjectTemplate, ObjectUpdater, sharedObject } from 'Chart@2026/modules/object';
 import { defineRenderer } from 'Chart@2026/modules/renderers';
+import { DatasetObject } from 'Chart@2026/modules/renderers/@contract/@types';
 
 import {NO_VALUE, NULL_OP} from "MWL@2026/modules/@types";
 
@@ -16,10 +17,6 @@ type TooltipItemCtx = TooltipItem<keyof ChartTypeRegistry>;
 class TooltipContextAdapter implements TooltipTitleContext {
     protected context!: TooltipItemCtx[];
 
-    get test() {
-        return "test";
-    }
-
     private static instance = new TooltipContextAdapter();
 
     static call(fct: TooltipTitleCallback, ctx: TooltipItemCtx[]) {
@@ -33,13 +30,13 @@ class TooltipContextAdapter implements TooltipTitleContext {
     }
 }
 
-class TooltipItemContextAdapter {
+class TooltipItemContextAdapter implements TooltipLabelContext {
     protected context!: TooltipItemCtx;
 
     static instance = new TooltipItemContextAdapter();
 
-    get test() {
-        return "test";
+    get meta() {
+        return (this.context.dataset as unknown as DatasetObject).meta;
     }
 
     static get(context: TooltipItemCtx) {
